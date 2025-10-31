@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Online Banking</h1>
+    <button onclick="getBalance()">Get Balance</button>
+    <div id="balance"></div>
+    <form onsubmit="transfer(event)">
+        To: <input id="to_user"><br>
+        Amount: <input id="amount"><br>
+        <button type="submit">Transfer</button>
+    </form>
+    <script>
+        function getBalance() {
+            fetch('http://localhost:5000/balance?username=user1')
+                .then(response => response.json())
+                .then(data => document.getElementById('balance').innerText = 'Balance: ' + data.balance);
+        }
+        function transfer(event) {
+            event.preventDefault();
+            const data = {from_user: 'user1', to_user: document.getElementById('to_user').value, amount: parseFloat(document.getElementById('amount').value)};
+            fetch('http://localhost:5000/transfer', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(data)})
+                .then(response => response.json())
+                .then(data => alert(data.status));
+        }
+    </script>
+</body>
+</html>
